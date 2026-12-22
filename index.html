@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GeoLog Pro — Situation de Foration + Programme de Recherche — Boubecrine Elid</title>
+<title>GeoLog Pro — Situation de Foration + Programme de Recherche — 314/23024 Team</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
@@ -141,6 +141,17 @@ body.print-all .card{display:block!important;break-after:page;page-break-after:a
 .comment-line label{flex:0 0 14%;background:#0047CC;color:#fff;font-weight:700;font-size:.68rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 2px;line-height:1.2}
 .comment-line textarea{flex:1;min-width:0;border:none;outline:none;resize:vertical;min-height:44px;padding:8px 10px;font-family:inherit;font-size:.78rem;font-weight:600;color:#0047CC;background:#f3fbe9;line-height:1.35}
 .comment-line textarea:focus{background:#ffeaa7}
+.rte-w{flex:1;min-width:0;display:flex;flex-direction:column}
+.rte-bar{display:flex;flex-wrap:wrap;gap:3px;align-items:center;padding:3px 4px;background:#eef4ff;border-bottom:1px solid #cbd5e1}
+.rte-bar button,.rte-bar label,.rte-bar select{border:1px solid #94a3b8;background:#fff;border-radius:6px;min-width:26px;height:26px;font-size:.78rem;font-weight:700;color:#0047CC;cursor:pointer;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.rte-bar label input{position:absolute;left:0;top:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.rte-bar button:disabled,.rte-bar select:disabled{opacity:.4}
+.rte-bar .sep{width:1px;height:18px;background:#94a3b8;margin:0 2px}
+.rte{min-height:44px;padding:8px 10px;font-family:inherit;font-size:.78rem;font-weight:400;color:#0047CC;background:#f3fbe9;line-height:1.35;outline:none;overflow:auto;word-break:break-word}
+.rte:focus{background:#ffeaa7}
+.rte:empty::before{content:attr(data-ph);color:#94a3b8}
+@media print{.rte-bar{display:none!important}.rte{overflow:visible!important}}
+
 
 .soc-head{text-align:center;font-weight:800;font-size:.82rem;color:#0047CC;line-height:1.45;padding:4px 8px}
 .log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 12px;flex-wrap:wrap}
@@ -269,11 +280,12 @@ body.print-all .card{display:block!important;break-after:page;page-break-after:a
 #cardACT td.nn{background:#eef4ff;width:8%}
 #tableAD colgroup col:nth-child(1),#tableAH colgroup col:nth-child(1){width:8%}
 #tableAD colgroup col:nth-child(2){width:48%}#tableAD colgroup col:nth-child(3){width:26%}#tableAD colgroup col:nth-child(4){width:18%}
-#tableAH colgroup col:nth-child(2){width:76%}#tableAH colgroup col:nth-child(3){width:16%}
+#tableAH colgroup col:nth-child(2){width:50%}#tableAH colgroup col:nth-child(3){width:26%}#tableAH colgroup col:nth-child(4){width:16%}
 .tgl{font-size:1.25rem;min-height:28px;line-height:28px;cursor:pointer;user-select:none;-webkit-user-select:none}
 .tgl:empty::before{content:"⬜";opacity:.35}
 @media print{.tgl:empty::before{content:""}}
 #tableAE colgroup col:nth-child(1){width:18%}#tableAE colgroup col:nth-child(2){width:24%}#tableAE colgroup col:nth-child(3),#tableAE colgroup col:nth-child(4){width:14%}#tableAE colgroup col:nth-child(5){width:30%}
+#tableME colgroup col:nth-child(1){width:17%}#tableME colgroup col:nth-child(2){width:21%}#tableME colgroup col:nth-child(3){width:10%}#tableME colgroup col:nth-child(4){width:16%}#tableME colgroup col:nth-child(5){width:19%}#tableME colgroup col:nth-child(6){width:17%}#tableME td{font-size:.85rem;word-break:normal;overflow-wrap:normal}
 .mini-ctl{display:flex;gap:6px;justify-content:center;padding:4px}
 .mini-ctl button{border:none;border-radius:8px;padding:5px 12px;font-weight:700;font-size:.72rem;cursor:pointer;background:#0a7a42;color:#fff}
 .mini-ctl button.del{background:#9a3a2e}
@@ -281,13 +293,14 @@ body.print-all .card{display:block!important;break-after:page;page-break-after:a
 
 
 
+@media(max-width:480px){.dir-field label{font-size:.66rem;overflow:visible;text-overflow:clip;white-space:nowrap}}
 </style>
 </head>
 <body>
 <div id="editLock" style="display:none"><div class="edit-box"><div style="font-size:2.5rem">🔒</div><h2>Sign in</h2><p>Sign in to sync and edit.<br>Accounts are managed by the owner.</p><input type="email" id="editEmail" placeholder="email" autocomplete="username"><input type="password" id="editInput" placeholder="••••••••" autocomplete="current-password"><div class="btn-row"><button class="cancel" onclick="closeEditLock()">Cancel</button><button class="unlock" onclick="unlockEdit()">🔓 Sign in</button></div><div class="edit-err" id="editErr"></div></div></div>
 <div id="changePassBox"><div class="edit-box"><div style="font-size:2.5rem">👑🔑</div><h2>Manage users</h2><p>Add, remove or reset users in Cloud Console → Authentication → Users.</p><div class="btn-row"><button class="cancel" onclick="closeChangePass()">Close</button></div></div></div>
 <div class="paper">
-<div class="top-title">🌍 GeoLogPro by Boubecrine Elid</div>
+<div class="top-title">🌍 314/23024 Team</div>
 <div class="top-switch">
 <button class="pg pgc active" id="pgBtn1" style="--bc:#0047CC" onclick="showPage(1)">🏗️ Situation & Recherche</button><button class="pg pgc" id="pgBtn6" style="--bc:#be185d" onclick="showPage(6)">🎥 Video/Photo</button><button class="pg pgc" id="pgBtn2" style="--bc:#ea580c" onclick="showPage(2)">🛠️ Actions</button><button class="pg pgc" id="pgBtn7" style="--bc:#65a30d" onclick="showPage(7)">🛡️ Sécurité & Amélioration</button><button class="pg pgc" id="pgBtn3" style="--bc:#0891b2" onclick="showPage(3)">💧 Essai & Surveillance</button><button class="pg pgc" id="pgBtn4" style="--bc:#dc2626" onclick="showPage(4)">🔥 Points Chauds & Bloquants</button><button class="pg pgc" id="pgBtn5" style="--bc:#0d9488" onclick="showPage(5)">📊 KPI</button><button class="tool tc" id="bPrint" style="--bc:#7c3aed" onclick="printPage()">🖨️ Print Page</button><button class="tool tc" id="bPrintAll" style="--bc:#5b21b6" onclick="printAll()">🖨️ Print All</button><button class="tool tc" id="bExport" style="--bc:#0284c7" onclick="exportJSON()">⬇️ Export JSON</button><button class="tool tc" id="bImport" style="--bc:#d97706" onclick="importJSON()">⬆️ Import JSON</button><button class="tool tc" id="bCopy" style="--bc:#db2777" onclick="copyAllLink()">🔗 Copy Link</button><button class="syncbtn tc" id="bSync" style="--bc:#15803d" onclick="manualSyncF()">🔄 Sync Online</button><button class="editbtn" id="editToggleBtn" onclick="toggleEdit()">🔓 Unlock to Edit</button><button class="changepass" id="changePassBtn" onclick="openChangePass()" style="display:none">👑🔑 Change Lock</button>
 </div>
@@ -296,7 +309,7 @@ body.print-all .card{display:block!important;break-after:page;page-break-after:a
 <div class="net-bar offline" id="netBar"><span class="dot off" id="netDot"></span><span id="netText">📴 Checking Cloud...</span></div>
 <div class="zoom-bar"><b>🔍 Zoom:</b><button onclick="zoomAll(-0.1)">Z-</button><span class="zoom-label" id="zoomLabel">100%</span><button onclick="zoomAll(0.1)">Z+</button><button class="green" onclick="zoomFit()">Fit</button><input type="range" id="zoomSlider" min="50" max="180" value="100" oninput="setZoom(this.value/100)"></div>
 <div class="card" id="cardST">
-<div class="card-head"><div class="head-left"><div class="logo-wrap" id="logoWrap"><span id="logoPlaceholder">🌍</span><img id="logoImg" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div class="card-head"><div class="head-left"><div class="logo-wrap" id="logoWrap"><span id="logoPlaceholder">🌍</span><img id="logoImg" style="display:none"></div><h1 class="card-title">🌍 314/23024 Team</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
 <div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
 <div class="bg-bar"><b>🎨 Background:</b>
 <button onclick="tryEditBg('#ffffff')" style="background:#ffffff" data-bg="#ffffff"></button>
@@ -313,8 +326,8 @@ body.print-all .card{display:block!important;break-after:page;page-break-after:a
 <div class="obj-small">Obj: <input id="metaObj" value="15.5MT"></div>
 <div class="direction-title">🏛️ DIRECTION — VALIDATION</div><div class="direction-grid">
 <div class="dir-field"><label>Direction :</label><input id="metaDirection" value="DED"></div>
-<div class="dir-field"><label>Chef de Département :</label><input id="metaChefDept" value="DRG"></div>
-<div class="dir-field"><label>Chef Service :</label><input id="metaChefService" value="314"></div>
+<div class="dir-field"><label>Département :</label><input id="metaChefDept" value="DRG"></div>
+<div class="dir-field"><label>Service :</label><input id="metaChefService" value="314"></div>
 <div class="dir-field"><label>Hydrogéologue :</label><input id="metaHydrogeologue" value="24190)24191/18836/18856"></div>
 <div class="dir-field full"><label>Zones des activités :</label><input id="metaZones" value="Lehmammi+guelb delime+guelb rehien+Tarif-sery"></div>
 </div></div>
@@ -337,9 +350,9 @@ body.print-all .card{display:block!important;break-after:page;page-break-after:a
 <div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentF" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div>
 
 <div class="controls"><button class="add" id="addRowBtnF">➕ Ajouter</button><button class="delete" id="deleteRowBtnF">🗑️ Supprimer</button><button class="save" id="saveTableBtnF">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnF">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div>
-</div><div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref1">Réf : PP/ 310-313/003 Version 4</span></div></div>
+</div><div class="brand-footer">🌍 314/23024 Team • Snim • <span class="refcell" data-k="ref1">Réf : PP/ 310-313/003 Version 4</span></div></div>
 <div class="card" id="cardPR" style="display:none">
-<div class="card-head"><div class="head-left"><div class="logo-wrap" id="logoWrapR" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderR">🌍</span><img id="logoImgR" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div class="card-head"><div class="head-left"><div class="logo-wrap" id="logoWrapR" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderR">🌍</span><img id="logoImgR" style="display:none"></div><h1 class="card-title">🌍 314/23024 Team</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
 <div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
 <div class="bg-bar"><b>🎨 Background:</b>
 <button onclick="tryEditBg('#ffffff')" style="background:#ffffff" data-bg="#ffffff"></button>
@@ -355,7 +368,7 @@ body.print-all .card{display:block!important;break-after:page;page-break-after:a
 <div class="direction-box">
 <div class="obj-small">Obj: <input id="metaObjR" value="15.5MT"></div>
 <div class="direction-title">🏛️ DIRECTION — VALIDATION</div><div class="direction-grid">
-<div class="dir-field"><label>Direction :</label><input id="metaDirectionR" value="DED"></div><div class="dir-field"><label>Chef de Département :</label><input id="metaChefDeptR" value="DRG"></div><div class="dir-field"><label>Chef Service :</label><input id="metaChefServiceR" value="314"></div><div class="dir-field"><label>Hydrogéologue :</label><input id="metaHydrogeologueR" value="24190)24191/18836/18856"></div><div class="dir-field full"><label>Zones des activités :</label><input id="metaZonesR" value="Lehmammi+guelb delime+guelb rehien+Tarif-sery"></div>
+<div class="dir-field"><label>Direction :</label><input id="metaDirectionR" value="DED"></div><div class="dir-field"><label>Département :</label><input id="metaChefDeptR" value="DRG"></div><div class="dir-field"><label>Service :</label><input id="metaChefServiceR" value="314"></div><div class="dir-field"><label>Hydrogéologue :</label><input id="metaHydrogeologueR" value="24190)24191/18836/18856"></div><div class="dir-field full"><label>Zones des activités :</label><input id="metaZonesR" value="Lehmammi+guelb delime+guelb rehien+Tarif-sery"></div>
 </div></div>
 <div class="situation-bar"><h2>📊 PROGRAMME DE RECHERCHE</h2><div class="date-pill">📅 Date : <input type="date" id="researchDateInput" value="2026-12-08"></div></div>
 <div class="table-wrap"><table id="tableR"><colgroup><col><col><col><col><col><col><col><col></colgroup>
@@ -367,41 +380,42 @@ body.print-all .card{display:block!important;break-after:page;page-break-after:a
 <div class="meet-box pres-box"><div class="meet-title">👥 PRÉSENTS</div><div class="mpres"><label>👥 Présents (matricules) : <b id="meetCount">0</b></label><div class="lcell" id="meetPres" data-k="meetpres" data-ph="Ex : 23024 23019 24190 24191 …"></div></div></div>
 <div class="controls"><button class="add" id="addRowBtnR">➕ Ajouter</button><button class="delete" id="deleteRowBtnR">🗑️ Supprimer</button><button class="save" id="saveTableBtnR">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnR">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div>
 </div>
-<div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref2">Réf : PP/ 310-313/003 Version 4</span></div>
+<div class="brand-footer">🌍 314/23024 Team • Snim • <span class="refcell" data-k="ref2">Réf : PP/ 310-313/003 Version 4</span></div>
 </div>
 
 <div class="card" id="cardACT" style="display:none">
-<div class="card-head"><div class="head-left"><div class="logo-wrap" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderA">🌍</span><img id="logoImgA" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div class="card-head"><div class="head-left"><div class="logo-wrap" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderA">🌍</span><img id="logoImgA" style="display:none"></div><h1 class="card-title">🌍 314/23024 Team</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
 <div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
 <div class="situation-bar"><h2>🛠️ ACTIONS QUOTIDIENNES</h2></div><div class="ind-bar"><span class="ind">J : <div class="lcell" data-k="dj"></div></span><span class="ind">M : <div class="lcell" data-k="dm"></div></span><span class="ind">A : <div class="lcell" data-k="da"></div></span></div><div class="table-wrap"><table id="tableAD"><colgroup><col><col><col><col></colgroup><thead><tr><th>N</th><th>ACTION</th><th>RESP</th><th>FAIT</th></tr></thead><tbody id="tableBodyAD"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnAD">➕ Ajouter</button><button class="del" id="deleteRowBtnAD">🗑️ Supprimer</button></div></div>
-<div class="situation-bar"><h2>📅 ACTIONS HEBDOMADAIRES</h2></div><div class="ind-bar"><span class="ind">M : <div class="lcell" data-k="hm"></div></span></div><div class="table-wrap"><table id="tableAH"><colgroup><col><col><col></colgroup><thead><tr><th>N</th><th>ACTION</th><th>FAIT</th></tr></thead><tbody id="tableBodyAH"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnAH">➕ Ajouter</button><button class="del" id="deleteRowBtnAH">🗑️ Supprimer</button></div></div>
-<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentA" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div><div class="controls"><button class="save" id="saveTableBtnA">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnA">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div><div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref3">Réf : … Version …</span></div></div>
+<div class="situation-bar"><h2>📅 ACTIONS HEBDOMADAIRES</h2></div><div class="ind-bar"><span class="ind">M : <div class="lcell" data-k="hm"></div></span></div><div class="table-wrap"><table id="tableAH"><colgroup><col><col><col><col></colgroup><thead><tr><th>N</th><th>ACTION</th><th>RESPONSABLE</th><th>FAIT</th></tr></thead><tbody id="tableBodyAH"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnAH">➕ Ajouter</button><button class="del" id="deleteRowBtnAH">🗑️ Supprimer</button></div></div>
+<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentA" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div><div class="controls"><button class="save" id="saveTableBtnA">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnA">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div><div class="brand-footer">🌍 314/23024 Team • Snim • <span class="refcell" data-k="ref3">Réf : … Version …</span></div></div>
 <div class="card" id="cardPOMP" style="display:none">
-<div class="card-head"><div class="head-left"><div class="logo-wrap" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderP">🌍</span><img id="logoImgP" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div class="card-head"><div class="head-left"><div class="logo-wrap" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderP">🌍</span><img id="logoImgP" style="display:none"></div><h1 class="card-title">🌍 314/23024 Team</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
 <div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
 <div class="direction-box">
 <div class="obj-small">Obj: <input id="metaObjP" value="15.5MT"></div>
 <div class="direction-title">🏛️ DIRECTION — VALIDATION</div><div class="direction-grid">
 <div class="dir-field"><label>Direction :</label><input id="metaDirectionP" value="DED"></div>
-<div class="dir-field"><label>Chef de Département :</label><input id="metaChefDeptP" value="DRG"></div>
-<div class="dir-field"><label>Chef Service :</label><input id="metaChefServiceP" value="314"></div>
+<div class="dir-field"><label>Département :</label><input id="metaChefDeptP" value="DRG"></div>
+<div class="dir-field"><label>Service :</label><input id="metaChefServiceP" value="314"></div>
 <div class="dir-field"><label>Hydrogéologue :</label><input id="metaHydrogeologueP" value="24190)24191/18836/18856"></div>
 <div class="dir-field full"><label>Zones des activités :</label><input id="metaZonesP" value="Lehmammi+guelb delime+guelb rehien+Tarif-sery"></div>
 </div></div>
 <div class="situation-bar"><h2>💧 ESSAI DE POMPAGE</h2></div><div class="table-wrap"><table id="tableAE"><colgroup><col><col><col><col><col></colgroup><thead><tr><th>FORAGE</th><th>PHASE</th><th>DÉBIT</th><th>RABATTEMENT</th><th>OBSERVATIONS</th></tr></thead><tbody id="tableBodyAE"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnAE">➕ Ajouter</button><button class="del" id="deleteRowBtnAE">🗑️ Supprimer</button></div></div>
+<div class="situation-bar"><h2>🧪 MISE EN ESSAI DE FORAGES</h2></div><div class="table-wrap"><table id="tableME"><colgroup><col><col><col><col><col><col></colgroup><thead><tr><th>FORAGE</th><th>NIVEAU<br>POMPE</th><th>DÉBIT</th><th>N.S</th><th>N.D</th><th>DATE</th></tr></thead><tbody id="tableBodyME"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnME">➕ Ajouter</button><button class="del" id="deleteRowBtnME">🗑️ Supprimer</button></div></div>
 <div class="situation-bar"><h2>👁️ SURVEILLANCE DE FORAGES</h2></div><div class="sx"><table id="tableAS"><colgroup><col><col><col><col><col><col><col><col><col><col></colgroup><thead><tr><th></th><th>FORAGES</th><th>SUR-<br>EXPLOITÉS</th><th>COMPTEUR</th><th>BOUCHAGE</th><th>DÉNOYAGE</th><th>ROBINET</th><th>ALERTE<br>DÉBIT</th><th>ALERTE<br>NIVEAU</th><th>ALERTE<br>SALINITÉ</th></tr></thead><tbody id="tableBodyAS"></tbody><tfoot><tr><td class="tl">TOTAL (M)</td><td><div class="rcalc" data-t="f">0</div></td><td><div class="rcalc" data-t="su">0</div></td><td><div class="rcalc" data-t="co">0</div></td><td><div class="rcalc" data-t="bo">0</div></td><td><div class="rcalc" data-t="de">0</div></td><td><div class="rcalc" data-t="ro">0</div></td><td><div class="rcalc" data-t="ad">0</div></td><td><div class="rcalc" data-t="an">0</div></td><td><div class="rcalc" data-t="as">0</div></td></tr><tr><td class="tl">M-1</td><td><div class="lcell" data-m="f"></div></td><td><div class="lcell" data-m="su"></div></td><td><div class="lcell" data-m="co"></div></td><td><div class="lcell" data-m="bo"></div></td><td><div class="lcell" data-m="de"></div></td><td><div class="lcell" data-m="ro"></div></td><td><div class="lcell" data-m="ad"></div></td><td><div class="lcell" data-m="an"></div></td><td><div class="lcell" data-m="as"></div></td></tr></tfoot></table></div><div class="mini-ctl"><button class="add" id="addRowBtnAS">➕ Ajouter</button><button class="del" id="deleteRowBtnAS">🗑️ Supprimer</button></div>
-<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentP" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div><div class="controls"><button class="save" id="saveTableBtnP">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnP">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div><div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref4">Réf : … Version …</span></div></div>
+<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentP" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div><div class="controls"><button class="save" id="saveTableBtnP">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnP">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div><div class="brand-footer">🌍 314/23024 Team • Snim • <span class="refcell" data-k="ref4">Réf : … Version …</span></div></div>
 <div class="card" id="cardPT" style="display:none">
-<div class="card-head"><div class="head-left"><div class="logo-wrap" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderT">🌍</span><img id="logoImgT" style="display:none"></div><h1 class="card-title">🌍 GeoLogPro by Boubecrine Elid</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
+<div class="card-head"><div class="head-left"><div class="logo-wrap" onclick="document.getElementById('logoWrap').click()"><span id="logoPlaceholderT">🌍</span><img id="logoImgT" style="display:none"></div><h1 class="card-title">🌍 314/23024 Team</h1></div><div class="logo2-wrap" onclick="pickLogo2()" title="Image"><span class="logo2-ph">🖼️</span><img class="logo2-img" alt=""></div></div>
 <div style="text-align:center;padding:4px"><span class="badge">🌐 ONLINE + OFFLINE</span></div>
 <div class="situation-bar"><h2>🔥 POINTS CHAUDS</h2></div><div class="table-wrap"><table id="tablePC"><colgroup><col><col><col><col><col></colgroup><thead><tr><th>POINT</th><th>ACTION</th><th>RESP</th><th>ÉCHÉANCE</th><th>STATUT</th></tr></thead><tbody id="tableBodyPC"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnPC">➕ Ajouter</button><button class="del" id="deleteRowBtnPC">🗑️ Supprimer</button></div></div>
 <div class="situation-bar"><h2>⛔ POINTS BLOQUANTS</h2></div><div class="table-wrap"><table id="tablePB"><colgroup><col><col><col></colgroup><thead><tr><th>POINT</th><th>IMPACTS</th><th>RÉSOLUTION</th></tr></thead><tbody id="tableBodyPB"></tbody></table><div class="mini-ctl"><button class="add" id="addRowBtnPB">➕ Ajouter</button><button class="del" id="deleteRowBtnPB">🗑️ Supprimer</button></div></div>
-<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentT" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div><div class="controls"><button class="save" id="saveTableBtnT">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnT">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div><div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref5">Réf : … Version …</span></div></div>
+<div class="comment-line"><label>💬<br>COMMENTAIRE</label><textarea id="commentT" rows="2" placeholder="Écrire un commentaire ici..."></textarea></div><div class="controls"><button class="save" id="saveTableBtnT">💾 Sauvegarder</button><button class="restore" onclick="restoreLastGood()">♻️ Restore Last Good</button><button class="reset" id="resetTableBtnT">🔄 Réinitialiser</button><button class="sync" onclick="forceSyncF()">💾 Save Local</button></div><div class="brand-footer">🌍 314/23024 Team • Snim • <span class="refcell" data-k="ref5">Réf : … Version …</span></div></div>
 </div>
 <div class="card" id="cardSA" style="display:none">
 <div class="situation-bar"><h2>🛡️ SÉCURITÉ, ENVIRONNEMENT & AMÉLIORATION</h2></div>
 <div class="kpi-b" id="saBody"></div>
-<div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref6">Réf : PP/ 310-313/003 Version 4</span></div>
+<div class="brand-footer">🌍 314/23024 Team • Snim • <span class="refcell" data-k="ref6">Réf : PP/ 310-313/003 Version 4</span></div>
 </div>
 <div class="card" id="cardFI" style="display:none">
 <div class="fi-sel"><select id="fiSel"></select></div>
@@ -421,7 +435,7 @@ body.print-all .card{display:block!important;break-after:page;page-break-after:a
 <div class="card" id="cardKPI" style="display:none">
 <div class="situation-bar"><h2>📊 KPI</h2><div class="date-pill">📅 Date : <input type="date" id="kpiDate" value="2026-12-18"></div></div>
 <div class="kpi-b" id="kpiBody"></div>
-<div class="brand-footer">🌍 GeoLogPro by Boubecrine Elid • Snim • <span class="refcell" data-k="ref5">Réf : PP/ 310-313/003 Version 4</span></div>
+<div class="brand-footer">🌍 314/23024 Team • Snim • <span class="refcell" data-k="ref5">Réf : PP/ 310-313/003 Version 4</span></div>
 </div>
 <div id="saveToastF" class="toast-message">Saved</div>
 <input type="file" id="fileInputLogo" accept="image/*" style="display:none"><input type="file" id="fileInputLogo2" accept="image/*" style="display:none"><input type="file" id="fileJson" accept=".json,application/json" style="display:none">
@@ -514,14 +528,16 @@ function applyEditMode(){
   var btn=document.getElementById('editToggleBtn'); var banner=document.getElementById('viewBanner'); var cpBtn=document.getElementById('changePassBtn');
   if(btn){ if(isEditing){btn.textContent='🔒 Lock View'; btn.className='lockbtn';} else {btn.textContent='🔓 Unlock to Edit'; btn.className='editbtn';} }
   if(cpBtn){ if(isEditing && isOwner){cpBtn.style.display='inline-block';} else {cpBtn.style.display='none';} }
-  if(banner){ if(isEditing && isOwner){banner.textContent='👑 OWNER MODE — Boubecrine Elid'; banner.className='view-banner owner editing';} else if(isEditing){banner.textContent='✏️ TEAM EDIT MODE — You can ADD / EDIT'; banner.className='view-banner editing';} else {banner.textContent='👀 VIEW MODE • live data from Cloud • 🔒 Sign in to edit'; banner.className='view-banner';} }
+  if(banner){ if(isEditing && isOwner){banner.textContent='👑 OWNER MODE — 314/23024 Team'; banner.className='view-banner owner editing';} else if(isEditing){banner.textContent='✏️ TEAM EDIT MODE — You can ADD / EDIT'; banner.className='view-banner editing';} else {banner.textContent='👀 VIEW MODE • live data from Cloud • 🔒 Sign in to edit'; banner.className='view-banner';} }
   var cells=document.querySelectorAll('.scroll-cell');
   for(var i=0;i<cells.length;i++){ cells[i].setAttribute('contenteditable', isEditing ? 'true' : 'false'); }
   var inputs=document.querySelectorAll('#metaDirection,#metaChefDept,#metaChefService,#metaHydrogeologue,#metaObj,#metaZones,#pompageDateInputF,#meetStart,#meetEnd,#metaObjR,#metaObjP,#metaDirectionP,#metaChefDeptP,#metaChefServiceP,#metaHydrogeologueP,#metaZonesP,#metaDirectionR,#metaChefDeptR,#metaChefServiceR,#metaHydrogeologueR,#metaZonesR,#researchDateInput,#commentF,#commentR,#commentA,#commentP,#commentT');
   for(var j=0;j<inputs.length;j++){ inputs[j].readOnly=!isEditing; }
   var rcs=document.querySelectorAll('#meetPres, #cardKPI .lcell, #cardSA .lcell, #cardFI .lcell, #tableBodyR .rcell, #cardACT .lcell, #cardPOMP .lcell, #cardPT .lcell, .refcell'); for(var r=0;r<rcs.length;r++){ rcs[r].setAttribute('contenteditable', isEditing ? 'true' : 'false'); }
-  var btns=document.querySelectorAll('#addRowBtnF,#deleteRowBtnF,#saveTableBtnF,#resetTableBtnF,#addRowBtnR,#deleteRowBtnR,#saveTableBtnR,#resetTableBtnR,#addRowBtnAD,#deleteRowBtnAD,#addRowBtnAH,#deleteRowBtnAH,#addRowBtnAE,#deleteRowBtnAE,#addRowBtnAS,#deleteRowBtnAS,#addRowBtnPC,#deleteRowBtnPC,#addRowBtnPB,#deleteRowBtnPB,#saveTableBtnA,#resetTableBtnA,#saveTableBtnP,#resetTableBtnP,#saveTableBtnT,#resetTableBtnT');
+  var btns=document.querySelectorAll('#addRowBtnF,#deleteRowBtnF,#saveTableBtnF,#resetTableBtnF,#addRowBtnR,#deleteRowBtnR,#saveTableBtnR,#resetTableBtnR,#addRowBtnAD,#deleteRowBtnAD,#addRowBtnAH,#deleteRowBtnAH,#addRowBtnAE,#deleteRowBtnAE,#addRowBtnME,#deleteRowBtnME,#addRowBtnAS,#deleteRowBtnAS,#addRowBtnPC,#deleteRowBtnPC,#addRowBtnPB,#deleteRowBtnPB,#saveTableBtnA,#resetTableBtnA,#saveTableBtnP,#resetTableBtnP,#saveTableBtnT,#resetTableBtnT');
   for(var k=0;k<btns.length;k++){ btns[k].disabled=!isEditing; }
+  var rt=document.querySelectorAll('.rte'); for(var z=0;z<rt.length;z++){ rt[z].setAttribute('contenteditable', isEditing?'true':'false'); }
+  var rb=document.querySelectorAll('.rte-bar button,.rte-bar select'); for(var y=0;y<rb.length;y++){ rb[y].disabled=!isEditing; }
   var kb=document.querySelectorAll('#cardKPI .kbtn,#cardSA .kbtn,#kpiDate,#fiD,#cardFI button.fbtn:not(.fplay)'); for(var q=0;q<kb.length;q++){ if(kb[q].tagName==='INPUT'){ kb[q].readOnly=!isEditing; } else { kb[q].disabled=!isEditing; } }
 }
 function toggleEdit(){ if(isEditing){lockView(); return;} document.getElementById('editLock').style.display='flex'; document.getElementById('editErr').textContent=''; }
@@ -661,7 +677,7 @@ document.getElementById('fileInputLogo').addEventListener('change', function(e){
   };
   reader.readAsDataURL(f); e.target.value='';
 });
-document.addEventListener('input', function(e){ if(!isEditing){return;} if(e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || (e.target.className==='scroll-cell'||e.target.className==='rcell'||e.target.className==='lcell'||e.target.className==='refcell')){ window._savePending=true; clearTimeout(window._saveT); window._saveT=setTimeout(function(){saveNowF(false);},700); } });
+document.addEventListener('input', function(e){ if(!isEditing){return;} if(e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || (e.target.className==='rte'||e.target.className==='scroll-cell'||e.target.className==='rcell'||e.target.className==='lcell'||e.target.className==='refcell')){ window._savePending=true; clearTimeout(window._saveT); window._saveT=setTimeout(function(){saveNowF(false);},700); } });
 function flushPending(){ if(isEditing && window._savePending){ clearTimeout(window._saveT); saveNowF(false); } }
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'){ flushPending(); } });
 window.addEventListener('pagehide',flushPending);
@@ -730,7 +746,7 @@ m1:{f:'40'}};
 var TDEF={comment:'',
 rowsC:[{p:'Caisse pompe',a:'Suivi confection',r:'24191',e:'',s:'Modèle envoyé'},{p:'BDD Centrale',a:'Réorganisation',r:'19094/24191',e:'30/12/2026',s:'En cours'},{p:'PP + MO',a:'Révision',r:'19094/24190/24191',e:'',s:'En cours'},{},{}],
 rowsB:[{p:'Tubes pompe insuffisants',i:'NP imposé',r:'Attente commande'},{p:'Problème réducteur T731 + T540',i:"Limitation d'intervention",r:'Attente garage'},{p:'Nombre de sondes insuffisant',i:'Retard de relevé',r:'Attente commande'},{}]};
-var TB={AD:{b:'tableBodyAD',k:['a','r','d'],num:1,left:['a']},AH:{b:'tableBodyAH',k:['a','d'],num:1,left:['a']},AE:{b:'tableBodyAE',k:['f','p','d','r','o'],left:['p','o']},AS:{b:'tableBodyAS',k:['s','f','su','co','bo','de','ro','ad','an','as'],left:['s']},PC:{b:'tableBodyPC',k:['p','a','r','e','s'],left:['p','a','s']},PB:{b:'tableBodyPB',k:['p','i','r'],left:['p','i','r']}};
+var TB={AD:{b:'tableBodyAD',k:['a','r','d'],num:1,left:['a']},AH:{b:'tableBodyAH',k:['a','r','d'],num:1,left:['a','r']},AE:{b:'tableBodyAE',k:['f','p','d','r','o'],left:['p','o']},AS:{b:'tableBodyAS',k:['s','f','su','co','bo','de','ro','ad','an','as'],left:['s']},PC:{b:'tableBodyPC',k:['p','a','r','e','s'],left:['p','a','s']},PB:{b:'tableBodyPB',k:['p','i','r'],left:['p','i','r']},ME:{b:'tableBodyME',k:['f','n','d','ns','nd','dt'],left:[]}};
 function renumA(b){ var trs=document.querySelectorAll('#'+b+' tr'); for(var i=0;i<trs.length;i++){ var n=trs[i].querySelector('.nn'); if(n){ n.textContent=i+1; } } }
 function addRowG(code,d){
   var c=TB[code], tb=document.getElementById(c.b); d=d||{}; var tr=document.createElement('tr'); var h=c.num?'<td class="nn"></td>':'';
@@ -751,9 +767,9 @@ function loadAct(a){
   if(a.comment!==undefined){ document.getElementById('commentA').value=a.comment; }
   fillG('AD',a.rowsD); fillG('AH',a.rowsH); applyEditMode();
 }
-function collectPomp(){ var m1={}; var ms=document.querySelectorAll('#tableAS tfoot [data-m]'); for(var i=0;i<ms.length;i++){ m1[ms[i].getAttribute('data-m')]=ms[i].textContent; } return {rowsE:colG('AE'),rowsS:colG('AS'),m1:m1,comment:document.getElementById('commentP').value}; }
+function collectPomp(){ var m1={}; var ms=document.querySelectorAll('#tableAS tfoot [data-m]'); for(var i=0;i<ms.length;i++){ m1[ms[i].getAttribute('data-m')]=ms[i].textContent; } return {rowsE:colG('AE'),rowsM:colG('ME'),rowsS:colG('AS'),m1:m1,comment:document.getElementById('commentP').value}; }
 function loadPomp(p){
-  if(!p){return;} fillG('AE',p.rowsE); fillG('AS',p.rowsS);
+  if(!p){return;} fillG('AE',p.rowsE); fillG('ME',p.rowsM); fillG('AS',p.rowsS);
   if(p.m1){ var ms=document.querySelectorAll('#tableAS tfoot [data-m]'); for(var i=0;i<ms.length;i++){ var k=ms[i].getAttribute('data-m'); if(p.m1[k]!==undefined){ ms[i].textContent=p.m1[k]; } } }
   if(p.comment!==undefined){ document.getElementById('commentP').value=p.comment; }
   applyEditMode(); calcS();
@@ -766,6 +782,7 @@ Object.keys(TB).forEach(function(code){
   document.getElementById('addRowBtn'+code).onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} addRowG(code,{}); saveNowF(false); };
   document.getElementById('deleteRowBtn'+code).onclick=function(){ if(!isEditing){showToastF('🔒 Unlock first'); return;} var t=document.getElementById(TB[code].b); if(t.rows.length>1){ t.removeChild(t.lastChild); if(code==='AS'){calcS();} saveNowF(false); } };
 });
+[{f:'W0130b',n:'186',d:'7,7',ns:'133.68',nd:'188 (F.L.S)',dt:'12/12/26'},{f:'W0148',n:'incident',d:'-',ns:'169.17',nd:'170.24',dt:'13/12/26'}].forEach(function(r){ addRowG('ME',r); });
 document.getElementById('tableBodyAS').addEventListener('input',calcS);
 ['tableBodyAD','tableBodyAH'].forEach(function(id){ document.getElementById(id).addEventListener('click',function(e){
   var t=e.target; if(!t.classList||!t.classList.contains('tgl')){return;}
@@ -874,6 +891,27 @@ document.getElementById('fiPlay').onclick=function(){ var v=document.getElementB
 document.getElementById('fiInV').onchange=function(){ var fl=this.files[0]; if(!fl){ return; } var v=document.getElementById('fiVid'); v.src=URL.createObjectURL(fl); v.style.display=''; document.getElementById('fiImg').style.display='none'; document.getElementById('fiPh').style.display='none'; showToastF('🎥 Vidéo affichée (non synchronisée)'); this.value=''; };
 document.getElementById('fiInP').onchange=function(){ var fl=this.files[0], inp=this; if(!fl){ return; } var r=new FileReader(); r.onload=function(){ var im=new Image(); im.onload=function(){ var sc=Math.min(1,720/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc); c.getContext('2d').drawImage(im,0,0,c.width,c.height); FI.list[FI.i].photo=c.toDataURL('image/jpeg',0.6); fiShow(); saveNowF(false); }; im.src=r.result; }; r.readAsDataURL(fl); inp.value=''; };
 fiShow();
+var rteSel=null;
+var RBAR='<button type="button" data-c="bold" title="Gras"><b>G</b></button><button type="button" data-c="italic" title="Italique"><i>I</i></button><button type="button" data-c="underline" title="Souligné"><u>S</u></button><span class="sep"></span><button type="button" data-c="justifyLeft" title="Aligner à gauche">⬅</button><button type="button" data-c="justifyCenter" title="Centrer">↔</button><button type="button" data-c="justifyRight" title="Aligner à droite">➡</button><button type="button" data-c="justifyFull" title="Justifier">☰</button><span class="sep"></span><label title="Couleur du texte"><span style="border-bottom:3px solid #c0392b">A</span><input type="color" data-c="foreColor" value="#c0392b"></label><label title="Surligner">🖍<input type="color" data-c="hiliteColor" value="#fff200"></label><select data-c="fontSize" title="Taille"><option value="">Taille</option><option value="1">Très petit</option><option value="2">Petit</option><option value="3">Normal</option><option value="5">Grand</option><option value="6">Très grand</option></select>';
+function rteEsc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function rteIn(v){ v=String(v==null?'':v); if(!/<[a-z][\s\S]*>/i.test(v)){ return rteEsc(v).replace(/\n/g,'<br>'); } var t=document.createElement('template'); t.innerHTML=v; t.content.querySelectorAll('script,iframe,object,embed,style,link,meta').forEach(function(n){ n.remove(); }); t.content.querySelectorAll('*').forEach(function(n){ for(var i=n.attributes.length-1;i>=0;i--){ var at=n.attributes[i]; if(/^on/i.test(at.name)||/javascript:/i.test(at.value)){ n.removeAttribute(at.name); } } }); return t.innerHTML; }
+['commentF','commentR','commentA','commentP','commentT'].forEach(function(id){
+  var ta=document.getElementById(id); if(!ta||ta.tagName!=='TEXTAREA'||ta.style.display==='none'){ return; }
+  var w=document.createElement('div'); w.className='rte-w'; w.innerHTML='<div class="rte-bar">'+RBAR+'</div><div class="rte" id="'+id+'" data-ph="Écrire un commentaire ici..."></div>';
+  ta.parentNode.replaceChild(w,ta); var el=document.getElementById(id);
+  Object.defineProperty(el,'value',{get:function(){ var h=el.innerHTML; return h==='<br>'?'':h; },set:function(v){ el.innerHTML=rteIn(v); }});
+});
+document.addEventListener('selectionchange',function(){ var sl=window.getSelection(); if(sl.rangeCount){ var n=sl.anchorNode; n=n&&n.nodeType===3?n.parentNode:n; if(n&&n.closest&&n.closest('.rte')){ rteSel=sl.getRangeAt(0).cloneRange(); } } });
+document.addEventListener('mousedown',function(e){ if(e.target.closest&&e.target.closest('.rte-bar button')){ e.preventDefault(); } });
+function rteDo(t,val){
+  if(!isEditing){ showToastF('🔒 Unlock first'); return; } var w=t.closest('.rte-w'), r=w.querySelector('.rte'); r.focus();
+  if(rteSel&&r.contains(rteSel.commonAncestorContainer)){ var sl=window.getSelection(); sl.removeAllRanges(); sl.addRange(rteSel); }
+  var c=t.getAttribute('data-c'); document.execCommand('styleWithCSS',false,true);
+  if(!document.execCommand(c,false,val||null)&&c==='hiliteColor'){ document.execCommand('backColor',false,val); }
+}
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.rte-bar button'); if(b){ rteDo(b); } });
+document.addEventListener('input',function(e){ var t=e.target; if(t.closest&&t.closest('.rte-bar')&&(t.getAttribute('data-c')==='foreColor'||t.getAttribute('data-c')==='hiliteColor')){ rteDo(t,t.value); } });
+document.addEventListener('change',function(e){ var t=e.target; if(t.closest&&t.closest('.rte-bar')&&t.getAttribute('data-c')==='fontSize'&&t.value){ rteDo(t,t.value); t.value=''; } });
 (function(){
   var box=document.querySelector('.top-switch'); if(!box){return;}
   var KEY='geolog_btn_order2';
@@ -912,4 +950,4 @@ loadAllF();
 </script>
 </body>
 </html>     
- 
+  
